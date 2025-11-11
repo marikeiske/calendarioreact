@@ -44,6 +44,7 @@ npm run dev
 This project is built with:
 
 - Vite
-- React Native
+- React
+- TypeScript
 - shadcn-ui
 - Tailwind CSS
