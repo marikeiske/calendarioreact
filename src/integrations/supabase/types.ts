@@ -14,16 +14,217 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      events: {
+        Row: {
+          color: string
+          created_at: string
+          description: string | null
+          end_date: string
+          id: string
+          is_all_day: boolean
+          is_recurring: boolean
+          start_date: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          color?: string
+          created_at?: string
+          description?: string | null
+          end_date: string
+          id?: string
+          is_all_day?: boolean
+          is_recurring?: boolean
+          start_date: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          color?: string
+          created_at?: string
+          description?: string | null
+          end_date?: string
+          id?: string
+          is_all_day?: boolean
+          is_recurring?: boolean
+          start_date?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "events_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      holidays: {
+        Row: {
+          country: string
+          date: string
+          id: string
+          last_synced_at: string
+          name: string
+        }
+        Insert: {
+          country?: string
+          date: string
+          id?: string
+          last_synced_at?: string
+          name: string
+        }
+        Update: {
+          country?: string
+          date?: string
+          id?: string
+          last_synced_at?: string
+          name?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string | null
+          id: string
+          name: string | null
+          role: string | null
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          id: string
+          name?: string | null
+          role?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          id?: string
+          name?: string | null
+          role?: string | null
+        }
+        Relationships: []
+      }
+      recurrence_rules: {
+        Row: {
+          created_at: string
+          day_of_month: number | null
+          days_of_week: number[] | null
+          end_date: string | null
+          event_id: string
+          frequency: Database["public"]["Enums"]["recurrence_frequency"]
+          id: string
+          interval: number
+          month_of_year: number | null
+          occurrences: number | null
+        }
+        Insert: {
+          created_at?: string
+          day_of_month?: number | null
+          days_of_week?: number[] | null
+          end_date?: string | null
+          event_id: string
+          frequency: Database["public"]["Enums"]["recurrence_frequency"]
+          id?: string
+          interval?: number
+          month_of_year?: number | null
+          occurrences?: number | null
+        }
+        Update: {
+          created_at?: string
+          day_of_month?: number | null
+          days_of_week?: number[] | null
+          end_date?: string | null
+          event_id?: string
+          frequency?: Database["public"]["Enums"]["recurrence_frequency"]
+          id?: string
+          interval?: number
+          month_of_year?: number | null
+          occurrences?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "recurrence_rules_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      reminders: {
+        Row: {
+          created_at: string
+          event_id: string
+          id: string
+          minutes_before: number
+          notification_sent: boolean
+        }
+        Insert: {
+          created_at?: string
+          event_id: string
+          id?: string
+          minutes_before: number
+          notification_sent?: boolean
+        }
+        Update: {
+          created_at?: string
+          event_id?: string
+          id?: string
+          minutes_before?: number
+          notification_sent?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reminders_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      get_pending_reminders: {
+        Args: never
+        Returns: {
+          event_description: string
+          event_id: string
+          event_start_date: string
+          event_title: string
+          minutes_before: number
+          reminder_id: string
+          user_email: string
+        }[]
+      }
+      get_recurring_events: {
+        Args: { end_range: string; p_user_id: string; start_range: string }
+        Returns: {
+          color: string
+          description: string
+          end_date: string
+          id: string
+          is_all_day: boolean
+          is_recurring: boolean
+          parent_event_id: string
+          start_date: string
+          title: string
+        }[]
+      }
     }
     Enums: {
-      [_ in never]: never
+      recurrence_frequency: "daily" | "weekly" | "monthly" | "yearly"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +351,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      recurrence_frequency: ["daily", "weekly", "monthly", "yearly"],
+    },
   },
 } as const
