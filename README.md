@@ -1,3 +1,11 @@
+# React Calendar — Related Snapshot
+
+Calendar prototype with React, Supabase authentication and event queries, month/week views, search, filters and Brazilian holidays. The inspected main page closely resembles datekeeper-plus; full equivalence is not established.
+
+Install dependencies and inspect package scripts and Supabase configuration before running against an authorized test project. Review committed environment configuration locally, verify row-level security, recurrence and time zones. Use synthetic events only. Preserve original scaffold credits.
+
+## Previous documentation
+
 # Welcome to your Calender project
 
 ## Project info
